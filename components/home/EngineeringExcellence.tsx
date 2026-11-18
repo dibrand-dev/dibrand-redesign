@@ -5,11 +5,17 @@ interface EngineeringExcellenceProps {
     lang: string;
 }
 
-const iconMap = [
+const iconMapByIndex = [
+    Users,               // Staff Augmentation
     Code2,               // Software Development
-    Rocket,              // Software Outsourcing
-    Users                // Staff Augmentation
+    Rocket               // Software Outsourcing
 ];
+
+const iconMapByTitle: Record<string, any> = {
+    'staff augmentation': Users,
+    'software development': Code2,
+    'software outsourcing': Rocket,
+};
 
 export default function EngineeringExcellence({ dict, lang }: EngineeringExcellenceProps) {
     const { title, items } = dict.engineeringExcellence;
@@ -26,7 +32,7 @@ export default function EngineeringExcellence({ dict, lang }: EngineeringExcelle
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {items.map((item: any, index: number) => {
-                        const Icon = iconMap[index] || Terminal;
+                        const Icon = iconMapByTitle[item.title?.toLowerCase()?.trim()] || iconMapByIndex[index] || Terminal;
                         return (
                             <div
                                 key={index}

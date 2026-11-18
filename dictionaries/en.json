@@ -28,8 +28,8 @@
     },
     "home": {
         "hero": {
-            "title": "Building digital products that scale and accelerate your business.",
-            "subtitle": "Powered by <b>Latam’s top 3% technical talent</b>. Excellence in Staff Augmentation, end-to-end product development, and <b>AI-native workflows</b>.",
+            "title": "Close the gap between your roadmap and your team’s capacity.",
+            "subtitle": "We embed senior engineers from LATAM’s top 3% into your team, or build your product end to end, with AI-native workflows that speed up delivery without cutting corners on quality.",
             "cta": "Book an Appointment",
             "welcome": "Welcome to Dibrand"
         },
@@ -127,16 +127,16 @@
             "title": "Services",
             "items": [
                 {
+                    "title": "Staff augmentation",
+                    "desc": "Scale your team with the top 3% of LATAM’s technical talent. Seamlessly integrate senior engineers into your existing workflow to accelerate delivery and close technical gaps."
+                },
+                {
                     "title": "Software development",
                     "desc": "We build robust, scalable digital products from the ground up. Combining strategic design with high-performance engineering to transform complex ideas into market-leading solutions."
                 },
                 {
                     "title": "Software outsourcing",
                     "desc": "Your dedicated technology partner. We take full ownership of your technical roadmap, delivering end-to-end software solutions through specialized squads that align with your business goals."
-                },
-                {
-                    "title": "Staff augmentation",
-                    "desc": "Scale your team with the top 3% of LATAM’s technical talent. Seamlessly integrate senior engineers into your existing workflow to accelerate delivery and close technical gaps."
                 }
             ]
         },
