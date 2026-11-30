@@ -27,7 +27,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
             description: isEs 
                 ? "Delegá el desarrollo, tomá el resultado. Equipos de ingeniería de clase mundial."
                 : "Delegate the development, own the results. World-class engineering teams.",
-        }
+        },
+        alternates: {
+            canonical: `https://www.dibrand.co/${lang}/software-outsourcing`,
+            languages: {
+                'en': 'https://www.dibrand.co/en/software-outsourcing',
+                'es': 'https://www.dibrand.co/es/software-outsourcing',
+                'x-default': 'https://www.dibrand.co/en/software-outsourcing',
+            },
+        },
     };
 }
 
@@ -55,8 +63,9 @@ export default async function SoftwareOutsourcingPage(props: { params: Promise<{
         "serviceType": content.hero.title,
         "provider": {
             "@type": "Organization",
+            "@id": "https://www.dibrand.co/#organization",
             "name": "Dibrand",
-            "url": "https://dibrand.co"
+            "url": "https://www.dibrand.co"
         },
         "description": content.hero.subtitle,
         "areaServed": "Global",

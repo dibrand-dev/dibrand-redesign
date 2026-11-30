@@ -12,6 +12,7 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   title: "Municipio de Escobar",
   description: "Atención ciudadana unificada • Portal oficial de Escobar",
+  robots: { index: false, follow: false },
 };
 
 export default function EscobarLayout({

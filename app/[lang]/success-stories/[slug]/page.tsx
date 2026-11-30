@@ -45,10 +45,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description: displaySummary || 'Explore our high-impact engineering case studies.',
         keywords: resolvedTags.join(', '),
         alternates: {
-            canonical: `https://dibrand.co/${lang}/success-stories/${slug}`,
+            canonical: `https://www.dibrand.co/${lang}/success-stories/${slug}`,
             languages: {
-                'en': `https://dibrand.co/en/success-stories/${slug}`,
-                'es': `https://dibrand.co/es/success-stories/${slug}`,
+                'en': `https://www.dibrand.co/en/success-stories/${slug}`,
+                'es': `https://www.dibrand.co/es/success-stories/${slug}`,
+                'x-default': `https://www.dibrand.co/en/success-stories/${slug}`,
             },
         }
     };
@@ -215,7 +216,9 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             "identifier": shareUrl,
             "author": {
                 "@type": "Organization",
-                "name": "Dibrand"
+                "@id": "https://www.dibrand.co/#organization",
+                "name": "Dibrand",
+                "url": "https://www.dibrand.co"
             },
             "client": caseStudy.client_name,
             "industry": industryDisplay,

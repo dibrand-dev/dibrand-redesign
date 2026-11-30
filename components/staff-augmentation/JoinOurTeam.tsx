@@ -93,9 +93,23 @@ export default function JoinOurTeam({ jobs, lang, dict }: JoinOurTeamProps) {
     };
 
     return (
-        <section className="bg-[#F9FAFB] pt-0 pb-24 overflow-hidden min-h-screen font-inter">
+        <section className="bg-[#F9FAFB] pt-0 pb-24 overflow-hidden min-h-screen font-sans">
             <div className="container mx-auto px-6 max-w-7xl">
                 
+                {/* Header section with accessible heading hierarchy (H1 -> H2) */}
+                <header className="mb-10 pt-8">
+                    <span className="text-brand font-bold text-xs uppercase tracking-widest font-sans">
+                        {isEn ? "Engineering careers" : "Carreras de ingeniería"}
+                    </span>
+                    <h1 className="text-3xl md:text-5xl font-bold font-sans text-zinc-900 tracking-tight mt-2 mb-4 leading-tight">
+                        {isEn ? "Open positions at Dibrand" : "Vacantes abiertas en Dibrand"}
+                    </h1>
+                    <h2 className="text-base md:text-lg text-zinc-500 font-sans font-light leading-relaxed max-w-2xl">
+                        {isEn ? "Join our elite engineering squad and build high-impact digital products." : "Súmate a nuestro equipo de ingeniería de élite y construye productos digitales de alto impacto."}
+                    </h2>
+                    <div className="mt-4 h-1 w-20 bg-brand" />
+                </header>
+
                 {/* Search / Filter Bar */}
                 <div className="flex flex-col gap-6 mb-12">
                     {/* Search Row */}
@@ -215,7 +229,7 @@ export default function JoinOurTeam({ jobs, lang, dict }: JoinOurTeamProps) {
                                      <div className="flex-1 min-w-0">
                                          <div className="flex justify-between items-start mb-2">
                                              <Link href={`/${lang}/join-us/${job.slug || job.id}`} className="min-w-0">
-                                                 <h3 className="text-[18px] font-bold text-[#101828] font-inter truncate pr-2 group-hover:text-brand transition-colors leading-snug uppercase">
+                                                 <h3 className="text-[18px] font-bold text-[#101828] font-sans truncate pr-2 group-hover:text-brand transition-colors leading-snug">
                                                      {jobTitle}
                                                  </h3>
                                              </Link>
@@ -272,7 +286,7 @@ export default function JoinOurTeam({ jobs, lang, dict }: JoinOurTeamProps) {
                         <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-6">
                             <Search size={32} className="text-zinc-300" />
                         </div>
-                        <h3 className="text-xl font-bold text-gray-900 mb-2">
+                        <h3 className="text-xl font-bold font-sans text-gray-900 mb-2">
                             {isEn ? 'No positions match your filters' : 'No se encontraron vacantes con estos filtros'}
                         </h3>
                         <p className="text-slate-500 max-w-sm mx-auto">

@@ -30,6 +30,12 @@ export default async function ComparisonPage({ params }: Props) {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": lang === 'es' ? "Comparativa Dibrand vs. Outsourcing Tradicional" : "Dibrand vs. Traditional Outsourcing Comparison",
+        "provider": {
+            "@type": "Organization",
+            "@id": "https://www.dibrand.co/#organization",
+            "name": "Dibrand",
+            "url": "https://www.dibrand.co"
+        },
         "mainEntity": {
             "@type": "ItemList",
             "name": "Key Differences in Software Development Models",

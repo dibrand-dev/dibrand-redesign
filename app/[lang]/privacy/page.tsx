@@ -15,6 +15,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description: isEs
             ? 'Lea la Política de Privacidad de Dibrand LLC.'
             : 'Read the Privacy Policy for Dibrand LLC.',
+        alternates: {
+            canonical: `https://www.dibrand.co/${lang}/privacy`,
+            languages: {
+                'en': 'https://www.dibrand.co/en/privacy',
+                'es': 'https://www.dibrand.co/es/privacy',
+                'x-default': 'https://www.dibrand.co/en/privacy',
+            },
+        },
     };
 }
 

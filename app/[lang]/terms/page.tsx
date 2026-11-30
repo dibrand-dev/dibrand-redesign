@@ -15,6 +15,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description: isEs
             ? 'Lea los Términos del Servicio de Dibrand LLC.'
             : 'Read the Terms of Service for Dibrand LLC.',
+        alternates: {
+            canonical: `https://www.dibrand.co/${lang}/terms`,
+            languages: {
+                'en': 'https://www.dibrand.co/en/terms',
+                'es': 'https://www.dibrand.co/es/terms',
+                'x-default': 'https://www.dibrand.co/en/terms',
+            },
+        },
     };
 }
 

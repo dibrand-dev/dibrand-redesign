@@ -75,7 +75,12 @@ export default function PricingContent({ lang, dict }: { lang: 'en' | 'es', dict
             "@context": "https://schema.org",
             "@type": "TechArticle",
             "headline": isEs ? "Costo de Desarrollo de Software en 2026: Una Guía Completa" : "Software Development Cost in 2026: A Comprehensive Guide",
-            "author": { "@type": "Organization", "name": "Dibrand" },
+            "author": {
+                "@type": "Organization",
+                "@id": "https://www.dibrand.co/#organization",
+                "name": "Dibrand",
+                "url": "https://www.dibrand.co"
+            },
             "about": ["software development pricing", "staff augmentation cost", "engineering rates"],
             "datePublished": "2026-03-01",
             "dateModified": "2026-03-09",
@@ -86,8 +91,10 @@ export default function PricingContent({ lang, dict }: { lang: 'en' | 'es', dict
             },
             "publisher": {
                 "@type": "Organization",
+                "@id": "https://www.dibrand.co/#organization",
                 "name": "Dibrand",
-                "logo": "https://dibrand.co/logo.png"
+                "url": "https://www.dibrand.co",
+                "logo": "https://www.dibrand.co/logo_dibrand.png"
             }
         },
         {

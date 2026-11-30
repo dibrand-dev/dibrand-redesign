@@ -24,10 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description: service.definition[lang],
         keywords: service.keywords.join(', '),
         alternates: {
-            canonical: `https://dibrand.co/${lang}/servicios/${slug}`,
+            canonical: `https://www.dibrand.co/${lang}/servicios/${slug}`,
             languages: {
-                'en': `https://dibrand.co/en/servicios/${slug}`,
-                'es': `https://dibrand.co/es/servicios/${slug}`,
+                'en': `https://www.dibrand.co/en/servicios/${slug}`,
+                'es': `https://www.dibrand.co/es/servicios/${slug}`,
+                'x-default': `https://www.dibrand.co/en/servicios/${slug}`,
             },
         }
     };
@@ -65,7 +66,9 @@ export default async function ServiceHubPage({ params }: Props) {
         "serviceType": service.serviceType || service.title[lang],
         "provider": {
             "@type": "Organization",
-            "name": "Dibrand"
+            "@id": "https://www.dibrand.co/#organization",
+            "name": "Dibrand",
+            "url": "https://www.dibrand.co"
         },
         "description": service.definition[lang],
         "areaServed": "Global",

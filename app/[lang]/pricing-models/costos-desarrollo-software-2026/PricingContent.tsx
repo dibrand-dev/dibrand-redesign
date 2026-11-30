@@ -82,7 +82,9 @@ export default function PricingModelsContent({ lang, dict }: { lang: 'en' | 'es'
         "name": isEs ? "Servicios de Desarrollo de Software" : "Software Development Services",
         "provider": {
             "@type": "Organization",
-            "name": "Dibrand"
+            "@id": "https://www.dibrand.co/#organization",
+            "name": "Dibrand",
+            "url": "https://www.dibrand.co"
         },
         "offers": {
             "@type": "AggregateOffer",

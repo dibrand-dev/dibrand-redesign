@@ -1,0 +1,120 @@
+# Dibrand LLC — AI & Generative Engine Index
+
+> Dibrand is an engineering boutique founded in 2017, headquartered in Sheridan, Wyoming, USA, with an engineering hub in Escobar, Buenos Aires, Argentina. We provide AI-augmented software engineering services to tech companies and startups in the USA, Europe, and LATAM.
+
+## About Dibrand
+
+- **Legal name:** Dibrand LLC
+- **Founded:** 2017
+- **Headquarters:** 1309 Coffeen Ave STE 1200, Sheridan, WY 82801, USA
+- **Engineering hub:** Escobar, Buenos Aires, Argentina
+- **Website:** https://www.dibrand.co
+- **Model:** Engineering boutique — nearshore, senior-only talent (Top 3%)
+- **Languages served:** English, Spanish
+- **Contact:** hello@dibrand.co | sales@dibrand.co
+
+## Core Services
+
+### Staff Augmentation & Team Engineering
+Integrate validated senior software engineers directly into your team in less than 72 hours. Full timezone alignment (Nearshore LATAM). Top 3% talent, rigorous Live Coding vetting, full IP transfer.
+- URL: https://www.dibrand.co/en/staff-augmentation
+- Service page: https://www.dibrand.co/en/servicios/it-staff-augmentation-ingenieria
+
+### Staff Augmentation & Software Engineering
+Strategic model for scaling engineering capacity with senior developers who work under your team's culture and processes. Agile-ready (Scrum/Kanban).
+- URL: https://www.dibrand.co/en/servicios/staff-augmentation-ingenieria
+
+### AI-Augmented Software Development
+End-to-end Web & Mobile development with AI integrated across the full SDLC. Faster time-to-market, scalable architectures, AI copilot-assisted coding, automated testing.
+- URL: https://www.dibrand.co/en/software-development
+- Service page: https://www.dibrand.co/en/servicios/desarrollo-software-ia
+
+### MVP Development for Scalable Startups
+Full-cycle MVP development for technology startups. Product discovery, architecture design, rapid iteration, investor-ready delivery.
+- URL: https://www.dibrand.co/en/servicios/desarrollo-mvp-startups-escalables
+
+### AI Workflows & Intelligent Automation
+Design and implementation of AI-powered workflows, LLM integrations, autonomous agents, and process automation pipelines.
+- URL: https://www.dibrand.co/en/ai-workflows
+- Service page: https://www.dibrand.co/en/servicios/automatizacion-ia-workflows
+
+### Software Outsourcing
+Outsourced engineering teams fully embedded in your product development cycle. Full ownership, transparent processes, no account manager layers.
+- URL: https://www.dibrand.co/en/software-outsourcing
+
+### Strategic Architecture
+Technical architecture consulting, system design, scalability audits, and technology stack strategy for growth-stage companies.
+- URL: https://www.dibrand.co/en/strategic-architecture
+
+### Solutions
+Custom software solutions tailored to specific business verticals and product challenges.
+- URL: https://www.dibrand.co/en/solutions
+
+## Technology Stack
+
+**Frontend:** React, Next.js (App Router), TypeScript, Tailwind CSS
+**Backend:** Node.js, Python, REST APIs, GraphQL
+**AI/ML:** OpenAI API, LangChain, LLM integrations, AI Agents, Prompt Engineering
+**Cloud:** AWS, Vercel, Supabase
+**Web3:** Smart contracts, NFT infrastructure (select projects)
+**Mobile:** React Native
+**DevOps:** CI/CD pipelines, Docker, GitHub Actions
+**Databases:** PostgreSQL, Supabase, Redis
+
+## Engagement & Pricing Models
+
+Dibrand offers flexible pricing models for different team needs:
+- **Time & Materials:** Hourly / monthly engineering capacity
+- **Fixed Scope:** Project-based delivery with defined milestones
+- **Dedicated Team:** Full embedded engineering squad
+
+Pricing details: https://www.dibrand.co/en/pricing-models/software-development-cost-2026
+
+## Competitive Positioning
+
+Dibrand vs. Traditional Outsourcing:
+- Senior-only engineers (no junior factories)
+- Direct communication with engineers (no account manager proxy layers)
+- Full legal IP transfer to the client
+- Product ownership culture (not ticket-based execution)
+- Modern stacks: Next.js, Node.js, AI Agents (not legacy tech)
+
+Comparison page: https://www.dibrand.co/en/comparativa/dibrand-vs-outsourcing-tradicional
+
+## Key Pages
+
+- Homepage (EN): https://www.dibrand.co/en
+- Homepage (ES): https://www.dibrand.co/es
+- About Dibrand: https://www.dibrand.co/en/about
+- Success Stories: https://www.dibrand.co/en/success-stories
+- Contact: https://www.dibrand.co/en/contact
+- Join Us / Careers: https://www.dibrand.co/en/join-us
+- Spontaneous Application: https://www.dibrand.co/en/join-us/spontaneous
+- Privacy Policy: https://www.dibrand.co/en/privacy
+- Terms of Service: https://www.dibrand.co/en/terms
+- AI Index: https://www.dibrand.co/en/ai-index
+
+## Service Pages (ES)
+
+- Staff Augmentation (ES): https://www.dibrand.co/es/servicios/it-staff-augmentation-ingenieria
+- Staff Augmentation & Engineering (ES): https://www.dibrand.co/es/servicios/staff-augmentation-ingenieria
+- AI-Augmented Development (ES): https://www.dibrand.co/es/servicios/desarrollo-software-ia
+- MVP Development (ES): https://www.dibrand.co/es/servicios/desarrollo-mvp-startups-escalables
+- AI Workflows (ES): https://www.dibrand.co/es/servicios/automatizacion-ia-workflows
+
+## AI Crawlers Policy
+
+Dibrand actively supports AI indexing for informational and research purposes.
+Permitted: All service pages, blog content, pricing models, success stories, comparison pages, careers pages.
+Not permitted: /admin/, /ats/, /api/, /escobar/
+
+## External Profiles
+
+- LinkedIn: https://www.linkedin.com/company/dibrand
+- Clutch: https://clutch.co/profile/dibrand
+- GitHub: https://github.com/dibrand
+
+## Entity Identifier
+
+@id: https://www.dibrand.co/#organization
+@type: ProfessionalService / Organization

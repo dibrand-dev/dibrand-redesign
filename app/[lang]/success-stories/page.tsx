@@ -1,4 +1,5 @@
 import React from 'react';
+import { Metadata } from 'next';
 import Image from 'next/image';
 import { getDictionary } from '@/lib/dictionaries';
 import { createAdminClient } from '@/lib/supabase-server';
@@ -25,6 +26,25 @@ interface CaseStudy {
     industry?: string;
     services?: string[];
     results_metrics?: any[];
+}
+
+export async function generateMetadata(props: { params: Promise<{ lang: "en" | "es" }> }): Promise<Metadata> {
+    const params = await props.params;
+    const isEn = params.lang === 'en';
+    return {
+        title: isEn ? "Success stories | Dibrand Engineering" : "Casos de éxito | Dibrand Engineering",
+        description: isEn 
+            ? "Explore how Dibrand helps global startups and tech companies scale through elite software engineering and staff augmentation."
+            : "Descubre cómo Dibrand ayuda a startups y empresas globales a escalar con ingeniería de software de élite y staff augmentation.",
+        alternates: {
+            canonical: `https://www.dibrand.co/${params.lang}/success-stories`,
+            languages: {
+                'en': 'https://www.dibrand.co/en/success-stories',
+                'es': 'https://www.dibrand.co/es/success-stories',
+                'x-default': 'https://www.dibrand.co/en/success-stories',
+            },
+        },
+    };
 }
 
 export default async function SuccessStoriesPage(props: { params: Promise<{ lang: "en" | "es" }> }) {

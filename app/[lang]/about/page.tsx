@@ -23,7 +23,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         openGraph: {
             title: lang === 'es' ? 'Sobre Dibrand | Propósito y Valor' : 'About Dibrand | Purpose & Value',
             images: ['/images/about-hero-v3.jpg']
-        }
+        },
+        alternates: {
+            canonical: `https://www.dibrand.co/${lang}/about`,
+            languages: {
+                'en': 'https://www.dibrand.co/en/about',
+                'es': 'https://www.dibrand.co/es/about',
+                'x-default': 'https://www.dibrand.co/en/about',
+            },
+        },
     };
 }
 
@@ -31,9 +39,22 @@ export default async function AboutPage({ params }: Props) {
     const { lang } = await params;
     const dict = await getDictionary(lang);
     const content = dict.about;
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": lang === 'es' ? "Sobre Dibrand" : "About Dibrand",
+        "mainEntity": {
+            "@type": "Organization",
+            "@id": "https://www.dibrand.co/#organization"
+        }
+    };
 
     return (
         <div className="bg-white min-h-screen">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             <main>
                 {/* 1. Impact Hero */}
                 <AboutHero 

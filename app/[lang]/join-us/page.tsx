@@ -14,6 +14,14 @@ export async function generateMetadata(props: { params: Promise<{ lang: "en" | "
         description: isEn
             ? 'Explore career opportunities at Dibrand. Join a world-class team of engineers, designers, and product managers.'
             : 'Explora oportunidades de carrera en Dibrand. Únete a un equipo de clase mundial de ingenieros, diseñadores y product managers.',
+        alternates: {
+            canonical: `https://www.dibrand.co/${params.lang}/join-us`,
+            languages: {
+                'en': 'https://www.dibrand.co/en/join-us',
+                'es': 'https://www.dibrand.co/es/join-us',
+                'x-default': 'https://www.dibrand.co/en/join-us',
+            },
+        },
     };
 }
 
@@ -88,23 +96,38 @@ export default async function CareersPage(props: { params: Promise<{ lang: "en" 
             {/* Extra Section: Why Dibrand? (Compact & Flat) */}
             <section className="bg-slate-50 py-16">
                 <div className="container mx-auto px-6">
+                    <h2 className="text-2xl md:text-3xl font-bold font-sans text-zinc-900 mb-8 tracking-tight">
+                        {params.lang === 'en' ? "Why join Dibrand" : "Por qué sumarte a Dibrand"}
+                    </h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                         <div className="flex flex-col">
-                            <h3 className="text-xl font-bold text-zinc-900 mb-4 font-outfit">Remote First</h3>
-                            <p className="text-zinc-500 font-outfit font-light leading-relaxed">
-                                Work from anywhere in the world with a flexible schedule that respects your life.
+                            <h3 className="text-xl font-bold text-zinc-900 mb-4 font-sans">
+                                {params.lang === 'en' ? "Remote first" : "Trabajo remoto"}
+                            </h3>
+                            <p className="text-zinc-500 font-sans font-light leading-relaxed">
+                                {params.lang === 'en'
+                                    ? "Work from anywhere in the world with a flexible schedule that respects your life."
+                                    : "Trabaja desde cualquier lugar del mundo con flexibilidad horaria que respeta tu vida."}
                             </p>
                         </div>
                         <div className="flex flex-col">
-                            <h3 className="text-xl font-bold text-zinc-900 mb-4 font-outfit">Cutting-edge Tech</h3>
-                            <p className="text-zinc-500 font-outfit font-light leading-relaxed">
-                                Modern stacks, AI-driven workflows, and innovative projects that push boundaries.
+                            <h3 className="text-xl font-bold text-zinc-900 mb-4 font-sans">
+                                {params.lang === 'en' ? "Cutting-edge tech" : "Tecnología de vanguardia"}
+                            </h3>
+                            <p className="text-zinc-500 font-sans font-light leading-relaxed">
+                                {params.lang === 'en'
+                                    ? "Modern stacks, AI-driven workflows, and innovative projects that push boundaries."
+                                    : "Stacks modernos, flujos con agentes de IA y proyectos innovadores de escala global."}
                             </p>
                         </div>
                         <div className="flex flex-col">
-                            <h3 className="text-xl font-bold text-zinc-900 mb-4 font-outfit">Growth Culture</h3>
-                            <p className="text-zinc-500 font-outfit font-light leading-relaxed">
-                                Mentorship, challenging roadmaps, and a team that values your personal development.
+                            <h3 className="text-xl font-bold text-zinc-900 mb-4 font-sans">
+                                {params.lang === 'en' ? "Growth culture" : "Cultura de crecimiento"}
+                            </h3>
+                            <p className="text-zinc-500 font-sans font-light leading-relaxed">
+                                {params.lang === 'en'
+                                    ? "Mentorship, challenging roadmaps, and a team that values your personal development."
+                                    : "Mentoría continua, desafíos técnicos complejos y un equipo que impulsa tu desarrollo profesional."}
                             </p>
                         </div>
                     </div>

@@ -4,7 +4,18 @@ import { SERVICES_HUB } from '@/lib/services-hub';
 export const metadata = {
     title: 'Dibrand AI Executive Summary',
     description: 'Technical summary of Dibrand services and expertise for AI crawlers and search engines.',
-    robots: 'noindex, follow' // We want AI to read it but maybe not show in results
+    robots: {
+        index: true,
+        follow: true,
+    },
+    alternates: {
+        canonical: 'https://www.dibrand.co/en/ai-index',
+        languages: {
+            'en': 'https://www.dibrand.co/en/ai-index',
+            'es': 'https://www.dibrand.co/es/ai-index',
+            'x-default': 'https://www.dibrand.co/en/ai-index',
+        },
+    },
 };
 
 export default function AIIndexPage() {

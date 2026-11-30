@@ -36,12 +36,12 @@ export default function AiNativeCulture({ dict, imagePath }: AiNativeCultureProp
                         
                         <div className="grid grid-cols-2 gap-8 w-full border-t border-zinc-200 pt-10">
                             <div>
-                                <h4 className="font-bold text-zinc-900 mb-2 text-xs">Precision</h4>
-                                <p className="text-sm text-zinc-500 font-light">AI-augmented code reviews and architecture analysis.</p>
+                                <h3 className="font-bold font-sans text-zinc-900 mb-2 text-sm tracking-tight">Precision</h3>
+                                <p className="text-sm text-zinc-500 font-sans font-light">AI-augmented code reviews and architecture analysis.</p>
                             </div>
                             <div>
-                                <h4 className="font-bold text-zinc-900 mb-2 text-xs">Velocity</h4>
-                                <p className="text-sm text-zinc-500 font-light">Accelerated development cycles without quality loss.</p>
+                                <h3 className="font-bold font-sans text-zinc-900 mb-2 text-sm tracking-tight">Velocity</h3>
+                                <p className="text-sm text-zinc-500 font-sans font-light">Accelerated development cycles without quality loss.</p>
                             </div>
                         </div>
                     </div>

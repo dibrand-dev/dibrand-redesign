@@ -1,10 +1,30 @@
 
 import React from 'react';
+import { Metadata } from 'next';
 import { getDictionary } from "@/lib/dictionaries";
 import Footer from "@/components/layout/Footer";
 import SpontaneousApplicationForm from "@/components/jobs/SpontaneousApplicationForm";
 import { Sparkles, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+
+export async function generateMetadata(props: { params: Promise<{ lang: "en" | "es" }> }): Promise<Metadata> {
+    const params = await props.params;
+    const isEn = params.lang === 'en';
+    return {
+        title: isEn ? 'Spontaneous application | Dibrand Careers' : 'Postulación espontánea | Carreras Dibrand',
+        description: isEn
+            ? 'Join Dibrand talent pool for future software engineering, design, and product opportunities.'
+            : 'Súmate al talent pool de Dibrand para futuras oportunidades en ingeniería de software, diseño y producto.',
+        alternates: {
+            canonical: `https://www.dibrand.co/${params.lang}/join-us/spontaneous`,
+            languages: {
+                'en': 'https://www.dibrand.co/en/join-us/spontaneous',
+                'es': 'https://www.dibrand.co/es/join-us/spontaneous',
+                'x-default': 'https://www.dibrand.co/en/join-us/spontaneous',
+            },
+        },
+    };
+}
 
 export default async function SpontaneousPage(props: { params: Promise<{ lang: "en" | "es" }> }) {
     const params = await props.params;

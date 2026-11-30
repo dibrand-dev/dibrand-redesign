@@ -26,7 +26,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
             description: isEs 
                 ? "Agentes cognitivos y automatización end-to-end empresarial."
                 : "Cognitive agents and enterprise end-to-end automation.",
-        }
+        },
+        alternates: {
+            canonical: `https://www.dibrand.co/${lang}/ai-workflows`,
+            languages: {
+                'en': 'https://www.dibrand.co/en/ai-workflows',
+                'es': 'https://www.dibrand.co/es/ai-workflows',
+                'x-default': 'https://www.dibrand.co/en/ai-workflows',
+            },
+        },
     };
 }
 
@@ -48,9 +56,26 @@ export default async function AiWorkflowsPage(props: { params: Promise<{ lang: "
     }));
 
     const pillarIcons = [Brain, Database, Zap, LineChart];
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "serviceType": content.hero.title,
+        "provider": {
+            "@type": "Organization",
+            "@id": "https://www.dibrand.co/#organization",
+            "name": "Dibrand",
+            "url": "https://www.dibrand.co"
+        },
+        "description": content.hero.subtitle,
+        "areaServed": "Global",
+    };
 
     return (
         <div className="bg-white overflow-x-hidden">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             {/* Hero Section */}
             <AiWorkflowsHero dict={content} lang={params.lang} />
 

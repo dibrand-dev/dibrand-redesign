@@ -34,7 +34,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
             description: isEs 
                 ? "Integración de talento técnico senior y nativo en IA para acelerar tu roadmap."
                 : "Integration of senior, AI-native technical talent to accelerate your roadmap.",
-        }
+        },
+        alternates: {
+            canonical: `https://www.dibrand.co/${lang}/staff-augmentation`,
+            languages: {
+                'en': 'https://www.dibrand.co/en/staff-augmentation',
+                'es': 'https://www.dibrand.co/es/staff-augmentation',
+                'x-default': 'https://www.dibrand.co/en/staff-augmentation',
+            },
+        },
     };
 }
 
@@ -64,8 +72,9 @@ export default async function StaffAugmentationPage(props: { params: Promise<{ l
         "serviceType": content.hero.title,
         "provider": {
             "@type": "Organization",
+            "@id": "https://www.dibrand.co/#organization",
             "name": "Dibrand",
-            "url": "https://dibrand.co"
+            "url": "https://www.dibrand.co"
         },
         "description": `${content.hero.subtitle1} ${content.hero.subtitle2}`,
         "areaServed": "Global",

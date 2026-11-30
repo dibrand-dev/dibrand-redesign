@@ -47,12 +47,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         const title = job ? (lang === 'en' ? (job.title_en || job.title) : (job.title_es || job.title)) : 'Job Detail';
         
         const finalSlug = job?.slug || job?.id || slug;
-        const canonical = `https://dibrand.co/${lang}/join-us/${finalSlug}`;
+        const canonical = `https://www.dibrand.co/${lang}/join-us/${finalSlug}`;
 
         return {
             title: `${title} | Dibrand Careers`,
             alternates: {
-                canonical: canonical
+                canonical: canonical,
+                languages: {
+                    'en': `https://www.dibrand.co/en/join-us/${finalSlug}`,
+                    'es': `https://www.dibrand.co/es/join-us/${finalSlug}`,
+                    'x-default': `https://www.dibrand.co/en/join-us/${finalSlug}`,
+                },
             }
         };
     } catch (e) {
@@ -168,6 +173,7 @@ export default async function JobDetailPage({ params }: Props) {
         "employmentType": job.employment_type?.toUpperCase().replace('-', '_') || "FULL_TIME",
         "hiringOrganization": {
             "@type": "Organization",
+            "@id": "https://www.dibrand.co/#organization",
             "name": "Dibrand",
             "sameAs": "https://www.dibrand.co",
             "logo": "https://www.dibrand.co/logo_dibrand.png"

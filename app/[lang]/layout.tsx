@@ -26,10 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ? "Dibrand es una empresa de desarrollo de software y staff augmentation que ayuda a startups a construir productos digitales de alto impacto."
       : "Dibrand is a software development and staff augmentation company helping startups build digital products.",
     alternates: {
-      canonical: 'https://www.dibrand.co/',
+      canonical: `/${lang}`,
       languages: {
-        'en': 'https://www.dibrand.co/en',
-        'es': 'https://www.dibrand.co/es',
+        'en': '/en',
+        'es': '/es',
+        'x-default': '/en',
       },
     },
   };
@@ -59,11 +60,14 @@ export default async function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
+              "@id": "https://www.dibrand.co/#organization",
               "name": "Dibrand",
               "url": "https://www.dibrand.co/",
               "logo": "https://www.dibrand.co/logo_dibrand.png",
               "image": "https://www.dibrand.co/oficina-dibrand.png",
-              "description": "Agencia de tecnología y Staff Augmentation impulsada por IA, especializada en desarrollo de software, MVPs y agentes de IA para startups y empresas globales.",
+              "description": lang === 'es'
+                ? "Agencia de tecnología y Staff Augmentation impulsada por IA, especializada en desarrollo de software, MVPs y agentes de IA para startups y empresas globales."
+                : "AI-driven software engineering and Staff Augmentation boutique specializing in custom software, MVPs, and AI agents for startups and global enterprises.",
               "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Escobar",
