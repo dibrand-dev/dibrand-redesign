@@ -26,11 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ? "Dibrand es una empresa de desarrollo de software y staff augmentation que ayuda a startups a construir productos digitales de alto impacto."
       : "Dibrand is a software development and staff augmentation company helping startups build digital products.",
     alternates: {
-      canonical: `/${lang}`,
+      canonical: `https://www.dibrand.co/${lang}`,
       languages: {
-        'en': '/en',
-        'es': '/es',
-        'x-default': '/en',
+        'en': 'https://www.dibrand.co/en',
+        'es': 'https://www.dibrand.co/es',
+        'x-default': 'https://www.dibrand.co/en',
       },
     },
   };

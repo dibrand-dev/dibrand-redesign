@@ -30,37 +30,55 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return [];
-  },
-  async rewrites() {
     return [
-      // Terms of Service
+      // 1. Host redirect: non-www to www (301)
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'dibrand.co',
+          },
+        ],
+        destination: 'https://www.dibrand.co/:path*',
+        permanent: true,
+      },
+      // 2. Legacy Terms of Service (301)
       {
         source: '/terms-of-service',
         destination: '/en/terms',
+        permanent: true,
       },
       {
         source: '/en/terms-of-service',
         destination: '/en/terms',
+        permanent: true,
       },
       {
         source: '/es/terminos-del-servicio',
         destination: '/es/terms',
+        permanent: true,
       },
-      // Privacy Policy
+      // 3. Legacy Privacy Policy (301)
       {
         source: '/privacy-policy',
         destination: '/en/privacy',
+        permanent: true,
       },
       {
         source: '/en/privacy-policy',
         destination: '/en/privacy',
+        permanent: true,
       },
       {
         source: '/es/politica-de-privacidad',
         destination: '/es/privacy',
-      }
+        permanent: true,
+      },
     ];
+  },
+  async rewrites() {
+    return [];
   },
   experimental: {
     serverActions: {

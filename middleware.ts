@@ -32,7 +32,29 @@ function getLocale(request: NextRequest): string {
 }
 
 export async function middleware(request: NextRequest) {
+    // 0. NON-WWW TO WWW CANONICAL REDIRECT (Permanent 301)
+    const host = request.headers.get('host') || request.nextUrl.host;
+    if (host === 'dibrand.co') {
+        const redirectUrl = new URL(request.nextUrl.pathname + request.nextUrl.search, 'https://www.dibrand.co');
+        return NextResponse.redirect(redirectUrl, 301);
+    }
+
     const { pathname } = request.nextUrl
+
+    // 0.1. LEGACY REDIRECTS (Permanent 301)
+    if (pathname === '/terms-of-service' || pathname === '/en/terms-of-service') {
+        return NextResponse.redirect(new URL('/en/terms', 'https://www.dibrand.co'), 301);
+    }
+    if (pathname === '/es/terminos-del-servicio') {
+        return NextResponse.redirect(new URL('/es/terms', 'https://www.dibrand.co'), 301);
+    }
+    if (pathname === '/privacy-policy' || pathname === '/en/privacy-policy') {
+        return NextResponse.redirect(new URL('/en/privacy', 'https://www.dibrand.co'), 301);
+    }
+    if (pathname === '/es/politica-de-privacidad') {
+        return NextResponse.redirect(new URL('/es/privacy', 'https://www.dibrand.co'), 301);
+    }
+
     const isApiRoute = pathname.startsWith('/api')
     const isEcommerce = pathname.startsWith('/ecommerce')
     const isStaticAsset = pathname.match(/\.(svg|png|jpg|jpeg|gif|webp|ico|pdf|txt|xml|json)$/) || 
@@ -40,7 +62,7 @@ export async function middleware(request: NextRequest) {
                          pathname === '/favicon.ico' || 
                          pathname === '/logo.png'
 
-    // 0. IMMEDIATE EXCLUSION FOR API, ECOMMERCE AND STATIC ASSETS
+    // 0.2. IMMEDIATE EXCLUSION FOR API, ECOMMERCE AND STATIC ASSETS
     if (isApiRoute || isStaticAsset || isEcommerce) {
         return NextResponse.next()
     }

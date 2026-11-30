@@ -2,6 +2,7 @@
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+import type { Metadata } from 'next';
 import { getDictionary } from "@/lib/dictionaries";
 import HeroSection from "@/components/home/HeroSection";
 import ServicesGrid from "@/components/home/ServicesGrid";
@@ -14,6 +15,28 @@ import SelectedWork from "@/components/home/SelectedWork";
 import ComplianceSection from "@/components/home/ComplianceSection";
 import { supabase } from "@/lib/supabase";
 import Footer from "@/components/layout/Footer";
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: "en" | "es" }> }): Promise<Metadata> {
+  const { lang } = await params;
+  const isEs = lang === 'es';
+
+  return {
+    title: isEs
+      ? "Dibrand | Desarrollo de Software y Staff Augmentation"
+      : "Dibrand | Software Development & Staff Augmentation",
+    description: isEs
+      ? "Dibrand es una empresa de desarrollo de software y staff augmentation que ayuda a startups a construir productos digitales de alto impacto."
+      : "Dibrand is a software development and staff augmentation company helping startups build digital products.",
+    alternates: {
+      canonical: `https://www.dibrand.co/${lang}`,
+      languages: {
+        'en': 'https://www.dibrand.co/en',
+        'es': 'https://www.dibrand.co/es',
+        'x-default': 'https://www.dibrand.co/en',
+      },
+    },
+  };
+}
 
 export default async function Home(props: { params: Promise<{ lang: "en" | "es" }> }) {
   const params = await props.params;
