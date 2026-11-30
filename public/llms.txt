@@ -106,7 +106,7 @@ Comparison page: https://www.dibrand.co/en/comparativa/dibrand-vs-outsourcing-tr
 
 Dibrand actively supports AI indexing for informational and research purposes.
 Permitted: All service pages, blog content, pricing models, success stories, comparison pages, careers pages.
-Not permitted: /admin/, /ats/, /api/, /escobar/
+Not permitted: /admin/, /ats/, /api/
 
 ## External Profiles
 
