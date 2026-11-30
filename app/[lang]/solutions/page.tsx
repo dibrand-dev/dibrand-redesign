@@ -4,6 +4,7 @@ import { getDictionary } from "@/lib/dictionaries";
 import SolutionsHero from "@/components/solutions/SolutionsHero";
 import SolutionsByCategory from "@/components/solutions/SolutionsByCategory";
 import Footer from "@/components/layout/Footer";
+import FaqSection from "@/components/ui/FaqSection";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
@@ -56,6 +57,47 @@ export default async function SolutionsPage(props: { params: Promise<{ lang: "en
 
             {/* 2. Solutions by Category */}
             <SolutionsByCategory categories={content.categories} />
+
+            {/* 3. FAQ Section */}
+            <FaqSection
+                title={params.lang === 'es' ? "Preguntas frecuentes sobre nuestras soluciones" : "Frequently asked questions about our solutions"}
+                subtitle={params.lang === 'es' ? "Conoce cómo adaptamos nuestra ingeniería especializada a los requerimientos de tu industria." : "Learn how we tailor specialized software engineering to the specific requirements of your industry."}
+                items={params.lang === 'es' ? [
+                    {
+                        question: "¿Qué tipo de soluciones de ingeniería desarrolla Dibrand?",
+                        answer: "Desarrollamos soluciones integrales de software que abarcan desde plataformas web y aplicaciones móviles de alto rendimiento, hasta arquitecturas en la nube, agentes de IA y sistemas de analítica avanzada."
+                    },
+                    {
+                        question: "¿Para qué industrias han construido soluciones tecnológicas?",
+                        answer: "Contamos con casos de éxito comprobados en Fintech, Web3, comercio electrónico, logística y supply chain, salud digital (HealthTech) y plataformas B2B SaaS."
+                    },
+                    {
+                        question: "¿Cómo se integran sus soluciones con los sistemas existentes de mi empresa?",
+                        answer: "Diseñamos mediante APIs REST y GraphQL, microservicios y conectores seguros para interoperar sin fricciones con bases de datos heredadas, pasarelas de pago y ERPs/CRMs corporativos."
+                    },
+                    {
+                        question: "¿Cómo se determina el alcance y presupuesto de una solución personalizada?",
+                        answer: "Iniciamos con una fase de Discovery Técnico de 1 a 2 semanas donde definimos arquitectura, roadmap de entregables y estimación de inversión basada en impacto de negocio."
+                    }
+                ] : [
+                    {
+                        question: "What types of engineering solutions does Dibrand build?",
+                        answer: "We develop end-to-end digital solutions spanning high-performance web and mobile apps, scalable cloud architectures, AI agents, and enterprise data analytics pipelines."
+                    },
+                    {
+                        question: "Which industries have you built software solutions for?",
+                        answer: "We have verified client implementations across Fintech, Web3, E-commerce, Logistics & Supply Chain, HealthTech, and B2B SaaS platforms."
+                    },
+                    {
+                        question: "How do your solutions integrate with our existing corporate software?",
+                        answer: "We design modular systems with robust REST and GraphQL APIs, event-driven pipelines, and secure connectors that integrate seamlessly with legacy databases, payment gateways, and CRMs."
+                    },
+                    {
+                        question: "How do you scope and price a custom software solution?",
+                        answer: "We start with a 1-to-2 week Technical Discovery phase to map requirements, system architecture, delivery milestones, and an investment model tied to clear business outcomes."
+                    }
+                ]}
+            />
 
             {/* Footer */}
             <Footer dict={dict} lang={params.lang} />

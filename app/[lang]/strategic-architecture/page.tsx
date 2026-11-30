@@ -11,6 +11,7 @@ import StrategicArchitectureHero from "@/components/strategic-architecture/Strat
 import TrustedBySection from "@/components/home/TrustedBySection";
 import { supabase } from "@/lib/supabase";
 import { Metadata } from 'next';
+import FaqSection from "@/components/ui/FaqSection";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
@@ -151,6 +152,47 @@ export default async function StrategicArchitecturePage(props: { params: Promise
                     <div className="mt-12 h-px w-24 bg-gradient-to-r from-transparent via-brand to-transparent mx-auto opacity-30" />
                 </div>
             </section>
+
+            {/* FAQ Section */}
+            <FaqSection
+                title={params.lang === 'es' ? "Preguntas frecuentes sobre arquitectura estratégica" : "Frequently asked questions about strategic architecture"}
+                subtitle={params.lang === 'es' ? "Respuestas técnicas sobre diseño de sistemas, escalabilidad y optimización de infraestructura cloud." : "Technical insights on system design, scalability benchmarks, and cloud infrastructure optimization."}
+                items={params.lang === 'es' ? [
+                    {
+                        question: "¿En qué consiste una consultoría de arquitectura estratégica?",
+                        answer: "Analizamos la infraestructura técnica, cuellos de botella de escalabilidad, seguridad y deuda técnica para diseñar planos arquitectónicos modernos que soporten el crecimiento acelerado de tu plataforma."
+                    },
+                    {
+                        question: "¿Cuándo conviene rediseñar o modularizar la arquitectura de un producto?",
+                        answer: "Cuando el monolito actual genera fricciones de despliegue, caídas bajo alta concurrencia, costos cloud desmedidos o lentitud en el time-to-market del equipo de desarrollo."
+                    },
+                    {
+                        question: "¿Qué proveedores de nube y tecnologías de infraestructura utilizan?",
+                        answer: "Diseñamos arquitecturas optimizadas para AWS, Vercel y Supabase, implementando contenedores Docker, bases de datos PostgreSQL, caching con Redis y pipelines automatizados de CI/CD."
+                    },
+                    {
+                        question: "¿Cómo aseguran la transferencia de conocimiento a nuestro equipo interno?",
+                        answer: "Entregamos documentación arquitectónica exhaustiva, diagramas C4 de sistemas y sesiones de alineación técnica con los líderes de ingeniería de tu empresa."
+                    }
+                ] : [
+                    {
+                        question: "What is included in a strategic architecture engagement?",
+                        answer: "We evaluate system infrastructure, scalability bottlenecks, security posture, and technical debt to produce enterprise-grade architectural blueprints tailored to high platform growth."
+                    },
+                    {
+                        question: "When should a product re-architect or modularize its stack?",
+                        answer: "When monolithic friction slows deployments, causes downtime during traffic spikes, inflates cloud infrastructure bills, or blocks feature velocity."
+                    },
+                    {
+                        question: "Which cloud providers and infrastructure technologies do you support?",
+                        answer: "We architect scalable environments for AWS, Vercel, and Supabase, leveraging Docker containers, PostgreSQL databases, Redis caching, and automated CI/CD pipelines."
+                    },
+                    {
+                        question: "How do you ensure technical knowledge transfer to our in-house team?",
+                        answer: "We deliver comprehensive architectural documentation, C4 architecture diagrams, and direct technical handoff sessions with your engineering leads."
+                    }
+                ]}
+            />
 
             <Footer dict={dict} lang={params.lang} />
         </div>

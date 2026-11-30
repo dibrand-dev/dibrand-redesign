@@ -11,6 +11,7 @@ import AiWorkflowsHero from "@/components/ai-workflows/AiWorkflowsHero";
 import TrustedBySection from "@/components/home/TrustedBySection";
 import { supabase } from "@/lib/supabase";
 import { Metadata } from 'next';
+import FaqSection from "@/components/ui/FaqSection";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
@@ -151,6 +152,47 @@ export default async function AiWorkflowsPage(props: { params: Promise<{ lang: "
                     <div className="mt-12 h-px w-24 bg-gradient-to-r from-transparent via-brand to-transparent mx-auto opacity-30" />
                 </div>
             </section>
+
+            {/* FAQ Section */}
+            <FaqSection
+                title={params.lang === 'es' ? "Preguntas frecuentes sobre flujos de IA" : "Frequently asked questions about AI workflows"}
+                subtitle={params.lang === 'es' ? "Todo sobre agentes autónomos, modelos LLM, pipelines RAG y automatización cognitiva." : "Everything you need to know about autonomous agents, LLM pipelines, RAG systems, and cognitive automation."}
+                items={params.lang === 'es' ? [
+                    {
+                        question: "¿Qué tipo de flujos de trabajo se pueden automatizar con inteligencia artificial?",
+                        answer: "Desde procesamiento automatizado de documentos, análisis de datos no estructurados y atención a clientes, hasta agentes autónomos que ejecutan tareas complejas integrados con APIs y bases de datos."
+                    },
+                    {
+                        question: "¿Qué modelos y frameworks de IA implementan en sus soluciones?",
+                        answer: "Trabajamos con modelos de vanguardia de OpenAI (GPT-4), Anthropic (Claude) y arquitecturas abiertas, orquestados mediante frameworks como LangChain y sistemas RAG con bases vectoriales en PostgreSQL."
+                    },
+                    {
+                        question: "¿Cómo protegen la privacidad y confidencialidad de nuestros datos corporativos?",
+                        answer: "Diseñamos arquitecturas seguras con acuerdos de no entrenamiento de modelos sobre datos del cliente (zero-data retention), encriptación en tránsito y reposo y entornos cloud privados."
+                    },
+                    {
+                        question: "¿Cuánto tiempo lleva implementar un pipeline de IA funcional?",
+                        answer: "Un prototipo o prueba de concepto funcional (PoC) suele desarrollarse en 2 a 4 semanas, tras lo cual se realiza el despliegue iterativo a producción con monitoreo continuo de precisión."
+                    }
+                ] : [
+                    {
+                        question: "What types of workflows can be automated with artificial intelligence?",
+                        answer: "Document parsing, unstructured data extraction, customer workflow automation, and autonomous multi-agent systems connected directly to internal APIs and databases."
+                    },
+                    {
+                        question: "Which AI models and frameworks do you implement?",
+                        answer: "We work with leading foundation models including OpenAI (GPT-4) and Anthropic (Claude), orchestrated through LangChain, LlamaIndex, and vector retrieval (RAG) atop PostgreSQL."
+                    },
+                    {
+                        question: "How do you protect corporate data privacy and confidentiality?",
+                        answer: "We enforce strict zero-data retention policies with LLM providers, end-to-end data encryption, and isolated cloud VPC environments ensuring proprietary data is never used for training."
+                    },
+                    {
+                        question: "How long does it take to implement a production AI pipeline?",
+                        answer: "A working proof-of-concept (PoC) is typically delivered within 2 to 4 weeks, followed by staged production rollouts with continuous accuracy and latency monitoring."
+                    }
+                ]}
+            />
 
             <Footer dict={dict} lang={params.lang} />
         </div>

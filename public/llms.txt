@@ -36,7 +36,11 @@ Full-cycle MVP development for technology startups. Product discovery, architect
 ### AI Workflows & Intelligent Automation
 Design and implementation of AI-powered workflows, LLM integrations, autonomous agents, and process automation pipelines.
 - URL: https://www.dibrand.co/en/ai-workflows
-- Service page: https://www.dibrand.co/en/servicios/automatizacion-ia-workflows
+- Service page: https://www.dibrand.co/en/servicios/agentes-ia-automatizacion-cognitiva
+
+### Product Strategy & Technical Discovery
+Technical product discovery, MVP scoping, architecture blueprints, and validation pipelines for disruptive technology products.
+- Service page: https://www.dibrand.co/en/servicios/estrategia-producto-descubrimiento-tecnico
 
 ### Software Outsourcing
 Outsourced engineering teams fully embedded in your product development cycle. Full ownership, transparent processes, no account manager layers.
@@ -100,7 +104,8 @@ Comparison page: https://www.dibrand.co/en/comparativa/dibrand-vs-outsourcing-tr
 - Staff Augmentation & Engineering (ES): https://www.dibrand.co/es/servicios/staff-augmentation-ingenieria
 - AI-Augmented Development (ES): https://www.dibrand.co/es/servicios/desarrollo-software-ia
 - MVP Development (ES): https://www.dibrand.co/es/servicios/desarrollo-mvp-startups-escalables
-- AI Workflows (ES): https://www.dibrand.co/es/servicios/automatizacion-ia-workflows
+- AI Agents & Automation (ES): https://www.dibrand.co/es/servicios/agentes-ia-automatizacion-cognitiva
+- Product Strategy & Discovery (ES): https://www.dibrand.co/es/servicios/estrategia-producto-descubrimiento-tecnico
 
 ## AI Crawlers Policy
 
