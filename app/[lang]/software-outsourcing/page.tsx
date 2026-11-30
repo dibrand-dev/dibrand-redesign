@@ -12,6 +12,7 @@ import SoftwareOutsourcingHero from "@/components/software-outsourcing/SoftwareO
 import TrustedBySection from "@/components/home/TrustedBySection";
 import { supabase } from "@/lib/supabase";
 import { Metadata } from 'next';
+import FaqSection from "@/components/ui/FaqSection";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
@@ -184,6 +185,47 @@ export default async function SoftwareOutsourcingPage(props: { params: Promise<{
 
             {/* High Impact Closing Phrase */}
             <FinalQuote text={content.pillars.lema} />
+
+            {/* FAQ Section */}
+            <FaqSection
+                title={params.lang === 'es' ? "Preguntas frecuentes sobre software outsourcing" : "Frequently asked questions about software outsourcing"}
+                subtitle={params.lang === 'es' ? "Conoce cómo delegar la ingeniería de tu producto con total transparencia y alineación estratégica." : "Learn how to delegate your product engineering with total transparency and strategic alignment."}
+                items={params.lang === 'es' ? [
+                    {
+                        question: "¿Cuál es la diferencia entre el outsourcing de Dibrand y una fábrica de software tradicional?",
+                        answer: "En Dibrand trabajamos con talento senior dedicado, sin capas intermedias de account managers y con ownership total del producto, priorizando el impacto de negocio y la calidad arquitectónica sobre horas facturadas."
+                    },
+                    {
+                        question: "¿Cómo garantizan la comunicación y visibilidad del proyecto?",
+                        answer: "Ofrecemos comunicación directa en tiempo real mediante Slack, Linear o Jira, reuniones ágiles periódicas y tableros compartidos con visibilidad total de avances, blockers y deploys."
+                    },
+                    {
+                        question: "¿Cómo se estructuran los contratos y modelos de contratación?",
+                        answer: "Disponemos de modelos flexibles de equipos dedicados (Dedicated Teams) o proyectos de alcance definido (Fixed Scope), adaptados a los objetivos y etapas de financiamiento de cada compañía."
+                    },
+                    {
+                        question: "¿Qué medidas de seguridad y confidencialidad implementan?",
+                        answer: "Firmamos acuerdos de confidencialidad estrictos (NDA) bajo ley estadounidense, aplicamos estándares de seguridad OWASP y configuramos acceso segregado a repositorios e infraestructura protegida."
+                    }
+                ] : [
+                    {
+                        question: "How is Dibrand's outsourcing different from traditional software factories?",
+                        answer: "We provide senior-only dedicated squads, zero account-manager proxy layers, and complete product ownership, focusing on high business impact and clean architecture rather than billing hours."
+                    },
+                    {
+                        question: "How do you ensure clear communication and project visibility?",
+                        answer: "We ensure direct real-time communication via Slack, Linear, or Jira, recurring sprint ceremonies, and transparent dashboards tracking milestones, velocity, and deployments."
+                    },
+                    {
+                        question: "What engagement and pricing models do you offer?",
+                        answer: "We offer flexible dedicated squad partnerships (Dedicated Teams) and milestone-based fixed scope agreements adapted to your product stage and financial roadmap."
+                    },
+                    {
+                        question: "What security and confidentiality protocols do you follow?",
+                        answer: "We sign enforceable US non-disclosure agreements (NDAs), adhere to OWASP security benchmarks, and enforce strict, audited access control to repositories and cloud environments."
+                    }
+                ]}
+            />
 
             <Footer dict={dict} lang={params.lang} />
         </div>

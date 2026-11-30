@@ -79,31 +79,33 @@ export default async function ServiceHubPage({ params }: Props) {
         }
     };
 
+    const howToSchema = service.technicalProcess?.[lang] ? {
+        "@context": "https://schema.org/",
+        "@type": "HowTo",
+        "name": lang === 'es' ? `Metodología de ${service.title.es} | Dibrand` : `Engineering Process: ${service.title.en} | Dibrand`,
+        "description": service.definition[lang],
+        "step": service.technicalProcess[lang].map((step, idx) => {
+            const hasColon = step.includes(':');
+            const [name, ...textPart] = hasColon ? step.split(':') : [`Phase 0${idx + 1}`, step];
+            return {
+                "@type": "HowToStep",
+                "position": idx + 1,
+                "name": name.trim(),
+                "text": (hasColon ? textPart.join(':') : step).trim()
+            };
+        })
+    } : null;
+
     return (
         <div className="bg-white min-h-screen pt-32">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            {slug === 'desarrollo-mvp-startups-escalables' && (
+            {howToSchema && (
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org/",
-                            "@type": "HowTo",
-                            "name": lang === 'es' ? "Cómo desarrollar un MVP escalable con Dibrand" : "How to develop a scalable MVP with Dibrand",
-                            "description": "Proceso técnico y estratégico para la creación de productos mínimos viables para startups.",
-                            "step": service.technicalProcess[lang].map((step) => {
-                                const [name, ...textPart] = step.split(':');
-                                return {
-                                    "@type": "HowToStep",
-                                    "name": name.trim(),
-                                    "text": textPart.join(':').trim()
-                                };
-                            })
-                        })
-                    }}
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
                 />
             )}
 

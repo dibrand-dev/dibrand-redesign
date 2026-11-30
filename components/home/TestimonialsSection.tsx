@@ -33,14 +33,7 @@ interface TestimonialsSectionProps {
 }
 
 export default function TestimonialsSection({ testimonials, dict, lang }: TestimonialsSectionProps) {
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
-
     if (!testimonials || testimonials.length === 0) return null;
-    if (!mounted) return null;
 
     return (
         <section className="bg-[#000000] py-24 md:py-32 relative w-full" id="testimonials">

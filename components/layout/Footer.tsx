@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { FaLinkedin, FaFacebook, FaInstagram, FaXTwitter } from "react-icons/fa6";
 import ContactForm from "@/components/ContactForm";
 
@@ -47,30 +48,30 @@ export default function Footer({ dict, lang }: FooterProps) {
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 mb-12">
                         <div className="flex flex-col gap-2">
                             <span className="text-white/40 text-[10px] font-bold uppercase tracking-widest mb-2">{dict.footer.expertise || 'Expertise'}</span>
-                            <a href={`/${lang}/software-development`} className="text-zinc-200 hover:text-white transition-colors text-sm font-medium">
+                            <Link href={`/${lang}/software-development`} className="text-zinc-200 hover:text-white transition-colors text-sm font-medium">
                                 {dict.navigation.softwareDevelopment}
-                            </a>
-                            <a href={`/${lang}/software-outsourcing`} className="text-zinc-200 hover:text-white transition-colors text-sm font-medium">
+                            </Link>
+                            <Link href={`/${lang}/software-outsourcing`} className="text-zinc-200 hover:text-white transition-colors text-sm font-medium">
                                 {dict.navigation.softwareOutsourcing}
-                            </a>
-                            <a href={`/${lang}/staff-augmentation`} className="text-zinc-200 hover:text-white transition-colors text-sm font-medium">
+                            </Link>
+                            <Link href={`/${lang}/staff-augmentation`} className="text-zinc-200 hover:text-white transition-colors text-sm font-medium">
                                 {dict.navigation.staffAugmentation}
-                            </a>
+                            </Link>
                         </div>
                         <div className="flex flex-col gap-2">
                             <span className="text-white/40 text-[10px] font-bold uppercase tracking-widest mb-2">{dict.footer.company || 'Company'}</span>
-                            <a href={`/${lang}/about`} className="text-zinc-200 hover:text-white transition-colors text-sm font-medium">
+                            <Link href={`/${lang}/about`} className="text-zinc-200 hover:text-white transition-colors text-sm font-medium">
                                 {dict.navigation.aboutUs}
-                            </a>
-                            <a href={`/${lang}/join-us`} className="text-zinc-200 hover:text-white transition-colors text-sm font-medium">
+                            </Link>
+                            <Link href={`/${lang}/join-us`} className="text-zinc-200 hover:text-white transition-colors text-sm font-medium">
                                 {dict.navigation.careers}
-                            </a>
+                            </Link>
                         </div>
                         <div className="flex flex-col gap-2">
                             <span className="text-white/40 text-[10px] font-bold uppercase tracking-widest mb-2">{dict.footer.work || 'Work'}</span>
-                            <a href={`/${lang}/success-stories`} className="text-zinc-200 hover:text-white transition-colors text-sm font-medium">
+                            <Link href={`/${lang}/success-stories`} className="text-zinc-200 hover:text-white transition-colors text-sm font-medium">
                                 {dict.navigation.portfolio}
-                            </a>
+                            </Link>
                         </div>
                     </div>
 
@@ -103,12 +104,12 @@ export default function Footer({ dict, lang }: FooterProps) {
             <div className="max-w-7xl mx-auto px-6 relative z-10 mt-20 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[12px] font-medium text-zinc-400 tracking-wide uppercase">
                 <p className="opacity-60">© {new Date().getFullYear()} Dibrand LLC. {lang === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'}</p>
                 <div className="flex items-center gap-6">
-                    <a href={lang === 'es' ? '/es/terminos-del-servicio' : '/terms-of-service'} className="hover:text-white transition-colors">
+                    <Link href={`/${lang}/terms`} className="hover:text-white transition-colors">
                         {lang === 'es' ? 'Términos y Condiciones' : 'Terms of Service'}
-                    </a>
-                    <a href={lang === 'es' ? '/es/politica-de-privacidad' : '/privacy-policy'} className="hover:text-white transition-colors">
+                    </Link>
+                    <Link href={`/${lang}/privacy`} className="hover:text-white transition-colors">
                         {lang === 'es' ? 'Política de Privacidad' : 'Privacy Policy'}
-                    </a>
+                    </Link>
                 </div>
             </div>
         </section>

@@ -208,17 +208,30 @@ export default async function CaseStudyDetailPage({ params }: Props) {
 
         const jsonLd = {
             "@context": "https://schema.org",
-            "@type": "CaseStudy",
+            "@type": "TechArticle",
+            "headline": title,
             "name": title,
             "description": summary,
             "image": heroImage,
             "about": resolvedTags.join(', '),
             "identifier": shareUrl,
+            "url": shareUrl,
+            "inLanguage": lang,
             "author": {
                 "@type": "Organization",
                 "@id": "https://www.dibrand.co/#organization",
                 "name": "Dibrand",
                 "url": "https://www.dibrand.co"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "@id": "https://www.dibrand.co/#organization",
+                "name": "Dibrand",
+                "url": "https://www.dibrand.co",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://www.dibrand.co/logo_dibrand.png"
+                }
             },
             "client": caseStudy.client_name,
             "industry": industryDisplay,

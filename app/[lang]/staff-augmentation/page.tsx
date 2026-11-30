@@ -19,6 +19,7 @@ import { supabase } from "@/lib/supabase";
 import { Metadata } from 'next';
 import StaffingServices from "@/components/staff-augmentation/StaffingServices";
 import StaffAugHero from "@/components/staff-augmentation/StaffAugHero";
+import FaqSection from "@/components/ui/FaqSection";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
@@ -170,6 +171,47 @@ export default async function StaffAugmentationPage(props: { params: Promise<{ l
 
             {/* High Impact Closing Phrase */}
             <FinalQuote text={content.pillars.lema} />
+
+            {/* FAQ Section */}
+            <FaqSection
+                title={params.lang === 'es' ? "Preguntas frecuentes sobre staff augmentation" : "Frequently asked questions about staff augmentation"}
+                subtitle={params.lang === 'es' ? "Todo lo que necesitas saber para escalar tu equipo de ingeniería con talento senior de Dibrand." : "Everything you need to know about scaling your engineering squad with Dibrand's senior talent."}
+                items={params.lang === 'es' ? [
+                    {
+                        question: "¿Cuánto tiempo toma integrar un desarrollador senior a nuestro equipo?",
+                        answer: "Presentamos perfiles técnicos pre-validados en un plazo de 48 a 72 horas. La incorporación operativa suele completarse en menos de dos semanas, dependiendo de las entrevistas finales de tu equipo."
+                    },
+                    {
+                        question: "¿Cómo validan técnicamente a los ingenieros de software?",
+                        answer: "Aplicamos un proceso riguroso de cuatro etapas: revisión de antecedentes y código previo, screening técnico en inglés fluido, sesión práctica de Live Coding con ingenieros principales y evaluación exhaustiva de fit cultural y comunicación."
+                    },
+                    {
+                        question: "¿Cómo manejan la diferencia de zona horaria con nuestros equipos?",
+                        answer: "Operamos bajo modalidad Nearshore desde Argentina (GMT-3), lo que garantiza un solapamiento del 100% con los husos horarios comerciales de Estados Unidos (EST, CST, PST) y toda América Latina."
+                    },
+                    {
+                        question: "¿Quién es el propietario de los derechos de propiedad intelectual (IP)?",
+                        answer: "Toda la propiedad intelectual, código fuente, documentación y entregables pertenecen de manera absoluta y exclusiva a tu compañía, respaldado mediante contratos legales bajo jurisdicción de Estados Unidos."
+                    }
+                ] : [
+                    {
+                        question: "How fast can a senior developer join our team?",
+                        answer: "We introduce pre-vetted senior profiles within 48 to 72 hours. Full operational onboarding is typically completed within two weeks following your team's technical review."
+                    },
+                    {
+                        question: "How do you vet and evaluate software engineers?",
+                        answer: "We follow a strict 4-step vetting pipeline: track record and code audit, English fluency screening, hands-on live coding with principal engineers, and comprehensive cultural fit assessment."
+                    },
+                    {
+                        question: "How do you handle timezone alignment with our squad?",
+                        answer: "We operate nearshore out of Argentina (GMT-3), providing 100% workday overlap with US timezones (EST, CST, PST) and Latin American markets."
+                    },
+                    {
+                        question: "Who retains intellectual property (IP) ownership of the code?",
+                        answer: "100% of all intellectual property, source code, and project deliverables are transferred exclusively to your company under enforceable US contracts."
+                    }
+                ]}
+            />
 
             <Footer dict={dict} lang={params.lang} />
         </div>

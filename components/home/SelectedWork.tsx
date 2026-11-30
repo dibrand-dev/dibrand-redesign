@@ -30,33 +30,7 @@ interface SelectedWorkProps {
 }
 
 export default function SelectedWork({ dict, lang, cases }: SelectedWorkProps) {
-    const [isMounted, setIsMounted] = React.useState(false);
-
-    React.useEffect(() => {
-        setIsMounted(true);
-    }, []);
-
     if (!cases || cases.length === 0) return null;
-
-    // To robustly prevent hydration mismatch, we render a consistent base structure 
-    // on the server that matches the client's first-pass render.
-    if (!isMounted) {
-        return (
-            <section className="bg-white py-24 md:py-32">
-                <div className="container mx-auto px-4 max-w-7xl">
-                    <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
-                        <div className="h-16 w-64 bg-zinc-100 rounded animate-pulse" />
-                        <div className="h-10 w-32 bg-zinc-100 rounded-full animate-pulse" />
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {[1, 2, 3].map((i) => (
-                            <div key={i} className="bg-zinc-50 border border-zinc-100 rounded-2xl h-[400px] animate-pulse" />
-                        ))}
-                    </div>
-                </div>
-            </section>
-        );
-    }
 
     return (
         <section className="bg-white py-12 md:py-16 overflow-hidden">

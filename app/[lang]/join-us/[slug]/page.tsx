@@ -164,12 +164,16 @@ export default async function JobDetailPage({ params }: Props) {
         ? `Check out this opening at Dibrand: ${jobTitle}`
         : `Mira esta vacante en Dibrand: ${jobTitle}`;
 
+    const postedDate = job.created_at ? new Date(job.created_at) : new Date();
+    const validThroughDate = new Date(postedDate.getTime() + 180 * 24 * 60 * 60 * 1000);
+
     const jobPostingSchema = {
         "@context": "https://schema.org/",
         "@type": "JobPosting",
         "title": jobTitle,
         "description": jobDescription + (jobRequirements ? `<br/><br/><strong>Requirements:</strong><br/>${jobRequirements}` : ''),
         "datePosted": job.created_at,
+        "validThrough": validThroughDate.toISOString(),
         "employmentType": job.employment_type?.toUpperCase().replace('-', '_') || "FULL_TIME",
         "hiringOrganization": {
             "@type": "Organization",
