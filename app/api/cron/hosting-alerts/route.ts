@@ -1,21 +1,21 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
-import fs from 'fs/promises';
+import fs from 'fs';
 import path from 'path';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
     const authHeader = request.headers.get('authorization');
-    
+
     // 1. Validación de seguridad (CRON_SECRET de Vercel)
-    if (process.env.NODE_ENV === 'production') {
-        if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+    if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     try {
         const BREVO_API_KEY = process.env.BREVO_API_KEY;
-        const SENDER_EMAIL = process.env.SENDER_EMAIL || 'hola@dibrand.co';
+        const SENDER_EMAIL = process.env.SENDER_EMAIL || 'hello@dibrand.co';
         const SENDER_NAME = process.env.SENDER_NAME || 'Dibrand';
 
         if (!BREVO_API_KEY) {
@@ -31,7 +31,7 @@ export async function GET(request: Request) {
         const targetEnd = new Date(targetStart);
         targetEnd.setDate(targetEnd.getDate() + 1);
 
-        // 3. Consultar clientes que vencen en esa ventana de 5 días
+        // 3. Consultar clientes activos con vencimiento exacto en 5 días
         const { data: clients, error } = await supabase
             .from('hosting_clients')
             .select(`
@@ -53,11 +53,12 @@ export async function GET(request: Request) {
             return NextResponse.json({ success: true, message: 'No hay vencimientos en 5 días.', emailsSent: 0 });
         }
 
+        // 4. Leer plantilla HTML
         let templateHtml = '';
         try {
             const templatePath = path.join(process.cwd(), 'data', 'templates', 'hosting-alert.html');
-            templateHtml = await fs.readFile(templatePath, 'utf8');
-        } catch (err) {
+            templateHtml = await fs.promises.readFile(templatePath, 'utf-8');
+        } catch (err: any) {
             console.error('Error leyendo la plantilla HTML:', err);
             return NextResponse.json({ error: 'Template not found' }, { status: 500 });
         }
@@ -65,39 +66,45 @@ export async function GET(request: Request) {
         let emailsSent = 0;
         const errors: any[] = [];
 
-        // 4. Enviar correos vía Brevo
+        // 5. Enviar correos vía Brevo
         for (const client of clients) {
             if (!client.email) {
-                console.warn(`Cliente ${client.first_name} ${client.last_name} no tiene email. Se omite.`);
+                console.warn(`Cliente ${client.first_name || ''} ${client.last_name || ''} sin email. Se omite.`);
                 continue;
             }
 
-            // Calcular el monto a mostrar
+            // Calcular importe (custom_price_override o precio del plan)
             let amount = 0;
-            if (client.custom_price_override !== null) {
+            if (client.custom_price_override !== null && client.custom_price_override !== undefined && client.custom_price_override !== '') {
                 amount = Number(client.custom_price_override);
             } else if (client.hosting_plans) {
-                amount = client.currency === 'ARS' 
-                    ? Number(client.hosting_plans.price_ars) 
-                    : Number(client.hosting_plans.price_usd);
+                amount = client.currency === 'USD'
+                    ? Number(client.hosting_plans.price_usd)
+                    : Number(client.hosting_plans.price_ars);
             }
 
-            const formattedAmount = client.currency === 'ARS' 
-                ? `$${amount.toLocaleString('es-AR')}` 
-                : `U$D ${amount.toLocaleString('en-US')}`;
+            const formattedAmount = amount.toLocaleString('es-AR');
+            const currency = client.currency || 'ARS';
 
-            // Reemplazar las variables dinámicas en el HTML
+            const expDate = new Date(client.expiration_date);
+            const formattedDate = expDate.toLocaleDateString('es-AR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                timeZone: 'UTC'
+            });
+
             const htmlContent = templateHtml
-                .replace(/{{first_name}}/g, client.first_name)
-                .replace(/{{domain}}/g, client.domain)
-                .replace(/{{expiration_date}}/g, new Date(client.expiration_date).toLocaleDateString('es-AR'))
+                .replace(/{{first_name}}/g, client.first_name || 'Cliente')
+                .replace(/{{domain}}/g, client.domain || '')
+                .replace(/{{expiration_date}}/g, formattedDate)
                 .replace(/{{amount}}/g, formattedAmount)
-                .replace(/{{currency}}/g, client.currency);
+                .replace(/{{currency}}/g, currency);
 
             const payload = {
                 sender: { name: SENDER_NAME, email: SENDER_EMAIL },
-                to: [{ email: client.email, name: `${client.first_name} ${client.last_name}` }],
-                subject: `Renovación de Hosting - ${client.domain}`,
+                to: [{ email: client.email, name: `${client.first_name || ''} ${client.last_name || ''}`.trim() || client.domain }],
+                subject: `Recordatorio de vencimiento de servicio - ${client.domain}`,
                 htmlContent: htmlContent
             };
 
@@ -120,9 +127,9 @@ export async function GET(request: Request) {
             }
         }
 
-        return NextResponse.json({ 
-            success: true, 
-            message: `Alertas procesadas correctamente`, 
+        return NextResponse.json({
+            success: true,
+            message: 'Alertas procesadas correctamente',
             emailsSent,
             errors: errors.length > 0 ? errors : undefined
         });
